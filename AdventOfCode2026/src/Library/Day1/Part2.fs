@@ -1,19 +1,11 @@
 namespace Library.Day1
 
 module Part2 =
-    open Utils
-
     let solve (input: string): int =
-        let occurrences =
-            input.Split('\n')
-            |> Array.map toInt
-            |> Common.occurrences
+        let min3 =
+            let keys = Common.sortedKeys input
 
-        let compare (a: int) (b: int) = a < b
-        let extract = Array.maxBy
+            keys
+            |> Array.take 3
 
-        let max3 = 
-            occurrences
-            |> Common.best3 compare extract
-
-        Seq.fold (fun (acc:int) (curr: int) -> acc * curr) 1 max3
+        Seq.fold (fun (acc:int) (curr: int) -> acc * curr) 1 min3
