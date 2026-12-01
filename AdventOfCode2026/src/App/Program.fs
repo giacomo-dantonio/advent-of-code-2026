@@ -24,6 +24,7 @@ let main args =
     let result =
         match (day, part) with
         | (1, 1) -> Some (Day1.Part1.solve Day1.Input.input)
+        | (1, 2) -> Some (Day1.Part2.solve Day1.Input.input)
         | _ -> None
 
     printfn "day: %d, part: %d, result: %A" day part result

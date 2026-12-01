@@ -1,15 +1,20 @@
 ﻿module Library.Tests
 
 open NUnit.Framework
-open Library.Day1.Input
-open Library.Day1.Part1
+open Library.Day1
 
 [<SetUp>]
 let Setup () =
     ()
 
 [<Test>]
-let Test1 () =
-    let actual = solve(inputExample)
+let Part1Test () =
+    let actual = Part1.solve(Input.inputExample)
     let expected = 186276
+    Assert.That(actual, Is.EqualTo(expected))
+
+[<Test>]
+let Part2Test () =
+    let actual = Part2.solve(Input.inputExample)
+    let expected = 193050
     Assert.That(actual, Is.EqualTo(expected))
