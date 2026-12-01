@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/App/App.fsproj" />
+    <Project Path="src/Library.Tests/Library.Tests.fsproj" />
     <Project Path="src/Library/Library.fsproj" />
   </Folder>
 </Solution>

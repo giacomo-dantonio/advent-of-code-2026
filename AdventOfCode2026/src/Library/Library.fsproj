@@ -6,6 +6,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="Utils.fs" />
+    <Compile Include="Day1/Input.fs" />
+    <Compile Include="Day1/Part1.fs" />
     <Compile Include="Library.fs" />
   </ItemGroup>
 
