@@ -1,5 +1,4 @@
-﻿open System
-open Library
+﻿open Library
 open Argu
 
 
@@ -21,10 +20,11 @@ let main args =
     let day = results.GetResult(Day)
     let part = results.GetResult(Part)
 
+    let solver = Registry.solvers.TryFind (day, part)
+
     let result =
-        match (day, part) with
-        | (1, 1) -> Some (Day1.Part1.solve Day1.Input.input)
-        | (1, 2) -> Some (Day1.Part2.solve Day1.Input.input)
+        match solver with
+        | Some (solver, input) -> Some (solver input)
         | _ -> None
 
     printfn "day: %d, part: %d, result: %A" day part result
