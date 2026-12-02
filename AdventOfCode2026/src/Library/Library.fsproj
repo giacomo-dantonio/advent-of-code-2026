@@ -14,6 +14,36 @@
     <Compile Include="Day2/Input.fs" />
     <Compile Include="Day2/Part1.fs" />
     <Compile Include="Day2/Part2.fs" />
+    <Compile Include="Day3/Input.fs" />
+    <Compile Include="Day3/Part1.fs" />
+    <Compile Include="Day3/Part2.fs" />
+    <Compile Include="Day4/Input.fs" />
+    <Compile Include="Day4/Part1.fs" />
+    <Compile Include="Day4/Part2.fs" />
+    <Compile Include="Day5/Input.fs" />
+    <Compile Include="Day5/Part1.fs" />
+    <Compile Include="Day5/Part2.fs" />
+    <Compile Include="Day6/Input.fs" />
+    <Compile Include="Day6/Part1.fs" />
+    <Compile Include="Day6/Part2.fs" />
+    <Compile Include="Day7/Input.fs" />
+    <Compile Include="Day7/Part1.fs" />
+    <Compile Include="Day7/Part2.fs" />
+    <Compile Include="Day8/Input.fs" />
+    <Compile Include="Day8/Part1.fs" />
+    <Compile Include="Day8/Part2.fs" />
+    <Compile Include="Day9/Input.fs" />
+    <Compile Include="Day9/Part1.fs" />
+    <Compile Include="Day9/Part2.fs" />
+    <Compile Include="Day10/Input.fs" />
+    <Compile Include="Day10/Part1.fs" />
+    <Compile Include="Day10/Part2.fs" />
+    <Compile Include="Day11/Input.fs" />
+    <Compile Include="Day11/Part1.fs" />
+    <Compile Include="Day11/Part2.fs" />
+    <Compile Include="Day12/Input.fs" />
+    <Compile Include="Day12/Part1.fs" />
+    <Compile Include="Day12/Part2.fs" />
     <Compile Include="Library.fs" />
   </ItemGroup>
 
