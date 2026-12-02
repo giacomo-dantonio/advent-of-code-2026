@@ -5,16 +5,18 @@ open Utils
 
 module Part1 =
     let solve (input: string): int =
-        let mutable waypoints = Seq.repeat "oygbvr"
+        let waypoints = Seq.repeat "roygbv"
 
-        let mutable steps = 0
-
-        for c in input do
-            let index = 
+        let update (acc: int * char seq) (current: char) : int * char seq =
+            let steps, waypoints = acc
+            let index =
                 waypoints
-                |> Seq.findIndex (fun test -> test = c)
+                |> Seq.findIndex (fun test -> test = current)
+            
+            steps + index + 1, Seq.skip (index + 1) waypoints
 
-            waypoints <- Seq.skip (index + 1) waypoints
-            steps <- steps + index + 1
+        let steps, _ =
+            input
+            |> Seq.fold update (0, Seq.skip 1 waypoints)
 
         steps
