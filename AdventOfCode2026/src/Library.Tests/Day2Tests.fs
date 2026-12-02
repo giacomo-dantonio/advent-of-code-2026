@@ -13,3 +13,10 @@ let Setup () =
 [<TestCase("vvvvvv", ExpectedResult = 35)>]
 let Part1Test (program: string) =
     Part1.solve program
+
+[<TestCase("rybryb", ExpectedResult = 32)>]
+[<TestCase("vrvbvg", ExpectedResult = 33)>]
+[<TestCase("groovyyoyo", ExpectedResult = 55)>]
+[<TestCase("roygbvroygbvroygbv", ExpectedResult = 103)>]
+let Part2Test (program: string) =
+    Part2.solve program
