@@ -8,3 +8,7 @@ let toInt (test: string): int option =
         Some result
     else
         None
+
+module Seq = 
+  let repeat items = 
+    seq { while true do yield! items }

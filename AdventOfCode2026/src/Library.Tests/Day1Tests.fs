@@ -1,4 +1,4 @@
-﻿module Library.Tests
+﻿module Day1Tests
 
 open NUnit.Framework
 open Library.Day1

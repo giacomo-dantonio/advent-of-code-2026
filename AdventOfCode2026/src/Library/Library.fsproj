@@ -11,6 +11,9 @@
     <Compile Include="Day1/Input.fs" />
     <Compile Include="Day1/Part1.fs" />
     <Compile Include="Day1/Part2.fs" />
+    <Compile Include="Day2/Input.fs" />
+    <Compile Include="Day2/Part1.fs" />
+    <Compile Include="Day2/Part2.fs" />
     <Compile Include="Library.fs" />
   </ItemGroup>
 
