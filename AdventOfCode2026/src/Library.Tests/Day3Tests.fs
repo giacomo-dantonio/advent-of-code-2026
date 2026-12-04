@@ -21,7 +21,7 @@ let Part2Test () =
         let input, expected = example
         let actual = Part2.solve input
 
-        printfn "%s\n" input
-        printfn "%d\t%d" actual expected
+        // printfn "%s\n" input
+        // printfn "%d\t%d" actual expected
 
         Assert.That(actual, Is.EqualTo(expected))
