@@ -9,7 +9,7 @@ let Setup () =
 
 [<Test>]
 let Part1Test () =
-    for example in Input.examples do
+    for example in Input.examplesPart1 do
         let input, expected = example
         let actual = Part1.solve input
 
@@ -17,4 +17,11 @@ let Part1Test () =
 
 [<Test>]
 let Part2Test () =
-    Assert.That(true, Is.True)
+    for example in Input.examplesPart2 do
+        let input, expected = example
+        let actual = Part2.solve input
+
+        printfn "%s\n" input
+        printfn "%d\t%d" actual expected
+
+        Assert.That(actual, Is.EqualTo(expected))

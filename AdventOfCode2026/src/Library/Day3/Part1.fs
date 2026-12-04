@@ -2,23 +2,15 @@ namespace Library.Day3
 
 module Part1 =
     let solve (input: string): int =
-        let matrix =
-            let mapLine (line: string) =
-                line
-                |> Seq.map (fun c -> c = '#')
-                |> Seq.toArray
-
-            input.Split("\n")
-            |> Array.map mapLine
-        
+        let matrix = Common.parseInput input
         let isSquare (i, j, len) =
-            matrix[i][j]
-            && matrix[i][j+len]
-            && matrix[i+len][j]
-            && matrix[i+len][j+len]
+            matrix[i, j]
+            && matrix[i, j+len]
+            && matrix[i+len, j]
+            && matrix[i+len, j+len]
 
-        let m = matrix.Length - 1
-        let n = matrix[0].Length - 1
+        let m = matrix.GetLength(0) - 1
+        let n = matrix.GetLength(1) - 1
 
         let indices = seq {
             for i in 0..m do

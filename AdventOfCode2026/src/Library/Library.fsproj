@@ -15,6 +15,7 @@
     <Compile Include="Day2/Part1.fs" />
     <Compile Include="Day2/Part2.fs" />
     <Compile Include="Day3/Input.fs" />
+    <Compile Include="Day3/Common.fs" />
     <Compile Include="Day3/Part1.fs" />
     <Compile Include="Day3/Part2.fs" />
     <Compile Include="Day4/Input.fs" />
