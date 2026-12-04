@@ -14,7 +14,7 @@ module Part1 =
             else
                 None
 
-        let folder (acc: string ) (instruction: char ) = acc + Char.ToString instruction
+        let folder (acc: string) (instruction: char) = acc + Char.ToString instruction
 
         // If the instructions can produce the chunk, replace the ? with explicit colors when necessary
         // If not the result is None

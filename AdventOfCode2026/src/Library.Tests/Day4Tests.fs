@@ -33,10 +33,12 @@ let TestGetInstructions(barcode: string) =
 
 [<Test>]
 let Part1Test () =
-    let actual = Part1.solve Input.inputExample
+    let actual = Part1.solve Input.examplePart1
     let expected = 16
     Assert.That(actual, Is.EqualTo(expected))
 
 [<Test>]
 let Part2Test () =
-    Assert.That(true, Is.True)
+    let actual = Part2.solve Input.examplePart2
+    let expected = 16
+    Assert.That(actual, Is.EqualTo(expected))
