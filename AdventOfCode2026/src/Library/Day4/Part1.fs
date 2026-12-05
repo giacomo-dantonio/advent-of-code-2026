@@ -14,11 +14,11 @@ module Part1 =
             else
                 None
 
-        let folder (acc: string) (instruction: char) = acc + Char.ToString instruction
-
         // If the instructions can produce the chunk, replace the ? with explicit colors when necessary
         // If not the result is None
         let check (chunk: char array) (instructions: string) =
+            let folder (acc: string) (instruction: char) = acc + Char.ToString instruction
+
             chunk
             |> Seq.zip instructions
             |> Seq.map cmp
@@ -29,8 +29,8 @@ module Part1 =
         let result =
             chunks
             |> Seq.fold (fun acc chunk ->
-                            acc
-                            |> Option.bind (check chunk)) (Some instructions)
+                         acc
+                         |> Option.bind (check chunk)) (Some instructions)
 
         result.IsSome
 

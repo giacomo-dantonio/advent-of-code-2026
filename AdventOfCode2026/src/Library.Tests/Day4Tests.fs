@@ -3,8 +3,6 @@
 open NUnit.Framework
 open Library.Day4
 
-open System
-
 [<SetUp>]
 let Setup () =
     ()
