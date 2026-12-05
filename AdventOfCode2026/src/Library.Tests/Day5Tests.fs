@@ -21,7 +21,7 @@ let Setup () =
 [<TestCase(2, "[bksp]", ExpectedResult=0)>]
 [<TestCase(0, "[bksp]", ExpectedResult=0)>]
 let TestParseKey(display: int, key: string) =
-    Part1.parseKey key display
+    Common.parseKey key display
 
 [<Test>]
 let StatesTest() =
@@ -39,4 +39,6 @@ let Part1Test () =
 
 [<Test>]
 let Part2Test () =
-    Assert.That(true, Is.True)
+    let actual = Part2.solve Input.example
+    let expected = 35332647
+    Assert.That(actual, Is.EqualTo(expected))
