@@ -30,6 +30,7 @@
     <Compile Include="Day6/Part1.fs" />
     <Compile Include="Day6/Part2.fs" />
     <Compile Include="Day7/Input.fs" />
+    <Compile Include="Day7/Common.fs" />
     <Compile Include="Day7/Part1.fs" />
     <Compile Include="Day7/Part2.fs" />
     <Compile Include="Day8/Input.fs" />

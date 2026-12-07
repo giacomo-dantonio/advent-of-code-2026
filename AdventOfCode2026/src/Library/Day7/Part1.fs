@@ -1,37 +1,10 @@
 namespace Library.Day7
 
 module Part1 =
-    open System.Text.RegularExpressions
-
-    type Instruction =
-        | Absolute of int * int
-        | Relative of string * int * int
-        | Between of string * string
-
-    let absoluteExp = Regex(@"(?<location>.+) is at (?<X>\d+),(?<Y>\d+)")
-    let relativeExp = Regex(@"(?<location>.+) is (?<X>[+-]\d+),(?<Y>[+-]\d+) from (?<from>.+)")
-    let betweenExp = Regex(@"(?<location>.+) is between (?<from>.+) and (?<to>.+)")
-
-    let parseLine (line: string) =
-        if absoluteExp.IsMatch(line) then
-            let m = absoluteExp.Match(line)
-            Some (m.Groups["location"].Value, Absolute (int m.Groups["X"].Value, int m.Groups["Y"].Value))
-        elif relativeExp.IsMatch(line) then
-            let m = relativeExp.Match(line)
-            Some (m.Groups["location"].Value, Relative (m.Groups["from"].Value, int m.Groups["X"].Value, int m.Groups["Y"].Value))
-        elif betweenExp.IsMatch(line) then
-            let m = betweenExp.Match(line)
-            Some (m.Groups["location"].Value, Between (m.Groups["from"].Value, m.Groups["to"].Value))
-        else
-            None
-
-    let parseInput (input: string): Map<string, Instruction> = 
-        input.Split("\n")
-        |> Seq.choose parseLine
-        |> Map.ofSeq
+#nowarn 25
+    open Common
 
     let rec resolve (location: string) (locations: Map<string, Instruction * ((int * int) option)>) =
-#nowarn 25
         match Map.tryFind location locations with
             | Some (instruction, coordinates) ->
                 if coordinates.IsSome then
@@ -63,7 +36,7 @@ module Part1 =
 
         let locations: Map<string, Instruction * ((int * int) option)> =
             parseInput input
-            |> Map.map (fun fr inst -> (inst, None))
+            |> Map.map (fun fr inst -> (inst[0], None))
             |> resolve key
 
         let _, Some (x, y) = locations[key]
