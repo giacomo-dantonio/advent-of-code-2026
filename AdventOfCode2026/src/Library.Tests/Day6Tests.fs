@@ -14,5 +14,17 @@ let Part1Test () =
     Assert.That(actual, Is.EqualTo(expected))
 
 [<Test>]
+[<Ignore("Not implemented yet")>]
 let Part2Test () =
-    Assert.That(true, Is.True)
+    let coordinates =
+        [|
+            1, 11, 20
+            2, 10, 22
+            3, 12, 20
+            7, 12, 22
+        |]
+    let actual =
+        Part2.getNodeCoordinates Input.example coordinates 7
+    let expected = 12, 22
+
+    Assert.That(actual, Is.EqualTo(expected))

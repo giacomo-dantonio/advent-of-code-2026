@@ -1,6 +1,7 @@
 namespace Library.Day6
 
 module Common =
+    open System
     let parseRules (input: string) =
         let indices =
             input.Split([|'\n'; '-'; ','|])
@@ -33,3 +34,49 @@ module Common =
 
         Seq.zip (seq { 1 .. rules.Length }) rules
         |> Seq.fold update initial
+
+    let computeCornerDistances (input: string) =
+        let adjacencies =
+            input
+            |> parseRules
+            |> adjacencyMatrix
+
+        let corners =
+            adjacencies
+            |> Seq.indexed
+            |> Seq.filter (snd >> (fun s -> Set.count s = 2))
+            |> Seq.map (fst >> (+) 1)
+            |> Seq.toArray
+
+        let distances: (int array) array =
+            Seq.init adjacencies.Length (fun _ -> Array.create 4 Int32.MaxValue)
+            |> Seq.toArray
+        for corner_index, corner in Seq.indexed corners do
+            distances[corner - 1][corner_index] <- 0
+
+        let rec loop (frontier: Set<int> array) (distance: int) =
+            if Array.forall Set.isEmpty frontier then
+                frontier
+            else
+                let nextFrontier = Array.create frontier.Length Set.empty
+
+                for corner_index, nodes in Seq.indexed frontier do
+                    for node in nodes do
+                        let prevDistance = distances[node - 1][corner_index]
+
+                        if distance < prevDistance then
+                            distances[node - 1][corner_index] <- distance 
+                        
+                            nextFrontier[corner_index] <-
+                                nextFrontier[corner_index]
+                                |> Set.union (Array.get adjacencies (node - 1))
+
+                loop nextFrontier (distance + 1)
+
+        let frontier =
+            corners
+            |> Array.map (fun c -> Array.get adjacencies (c - 1))
+
+        loop frontier 1 |> ignore
+
+        distances
