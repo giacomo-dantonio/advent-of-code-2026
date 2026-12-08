@@ -9,8 +9,12 @@ let Setup () =
 
 [<Test>]
 let Part1Test () =
-    Assert.That(true, Is.True)
+    let expected = "dceacbed"
+    let actual = Part1.solve Input.example
+    Assert.That(actual, Is.EqualTo(expected))
 
 [<Test>]
 let Part2Test () =
-    Assert.That(true, Is.True)
+    let expected = "edebcaac"
+    let actual = Part2.solve Input.example
+    Assert.That(actual, Is.EqualTo(expected))

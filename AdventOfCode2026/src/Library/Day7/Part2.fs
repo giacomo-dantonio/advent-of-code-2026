@@ -12,6 +12,7 @@ module Part2 =
                 |> Seq.collect (fun instr ->
                     match instr with
                     | Between (a, c) -> seq { a, Left (b, c) ; c, Right (a, b) }
+                    | Relative (a, x, y) -> seq { a, Relative (b, -x, -y)}
                     | _ -> Seq.empty)
                 )
 
@@ -27,7 +28,7 @@ module Part2 =
 
     let rec resolve (location: string) (path: Set<string>) (locations: Map<string, (Instruction array) * ((int * int) option)>) =
         let path = Set.add location path
-        printfn "%A" path
+        // printfn "%A" path
 
         match Map.tryFind location locations with
             | Some (instructions, coordinates) ->
@@ -104,4 +105,11 @@ module Part2 =
             | None -> locations
 
     let solve (input: string): int =
+        let key = "X"
+
+        let locations: Map<string, (Instruction array) * ((int * int) option)> =
+            parseInput input
+            |> Map.map (fun fr inst -> (inst, None))
+            |> resolve key Set.empty
+
         0
